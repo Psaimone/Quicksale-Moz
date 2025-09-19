@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VendaJá MZ — Plataforma de Anúncios</title>
+  <style>
+    :root{--primary:#0b74ff;--accent:#f5a623;--muted:#666}
+    *{box-sizing:border-box;font-family:Inter, system-ui, Arial, sans-serif}
+    body{margin:0;background:#f7f9fb;color:#111}
+    header{background:#fff;box-shadow:0 2px 6px rgba(10,10,10,0.06);position:sticky;top:0;z-index:10}
+    .container{max-width:1100px;margin:0 auto;padding:16px}
+    .topbar{display:flex;align-items:center;gap:16px}
+    .logo{font-weight:700;color:var(--primary);font-size:20px}
+    nav{margin-left:auto;display:flex;gap:12px;align-items:center}
+    nav a{color:#333;text-decoration:none;padding:8px 12px;border-radius:8px}
+    nav a.cta{background:var(--primary);color:#fff}
+
+    .section{background:#fff;padding:20px;border-radius:12px;margin:16px 0;box-shadow:0 1px 6px rgba(0,0,0,0.06)}
+    h2{margin-top:0;color:var(--primary)}
+    .form-group{margin-bottom:12px}
+    .form-group label{display:block;margin-bottom:6px;font-weight:600}
+    .form-group input, .form-group select, .form-group textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e3e7ee}
+    .btn-primary{background:var(--primary);color:#fff;padding:10px 16px;border:none;border-radius:10px;cursor:pointer}
+
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:12px}
+    .card{background:#fefefe;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+    .card img{width:100%;height:160px;object-fit:cover}
+    .card-body{padding:10px}
+    .price{color:var(--primary);font-weight:700}
+    .loc{color:var(--muted);font-size:13px}
+
+    @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:520px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <div class="logo">VendaJá <span style="color:#111">MZ</span></div>
+      <nav>
+        <a href="#">Início</a>
+        <a href="#">Categorias</a>
+        <a href="#" class="cta">Publicar Anúncio</a>
+        <a href="#">Ajuda</a>
+        <a href="#">Entrar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="section">
+      <h2>Últimos Anúncios</h2>
+      <div class="grid" id="adsGrid"></div>
+    </section>
+
+    <section class="section">
+      <h2>Anúncios Premium</h2>
+      <p>Para publicar aqui, pague 250 MZN. Métodos: Visa, PayPal, Binance, Emola, M-Pesa.</p>
+      <form id="premiumForm">
+        <div class="form-group">
+          <label for="title">Título do Anúncio</label>
+          <input type="text" id="title" placeholder="Ex: Venda de Café Premium" required>
+        </div>
+        <div class="form-group">
+          <label for="cat">Categoria</label>
+          <select id="cat" required>
+            <option value="">Selecione</option>
+            <option>Materiais Escolares & Livros</option>
+            <option>Animais & Agricultura</option>
+            <option>Esportes & Lazer</option>
+            <option>Alimentos & Bebidas</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="price">Preço (MZN)</label>
+          <input type="number" id="price" required>
+        </div>
+        <div class="form-group">
+          <label for="prov">Província</label>
+          <select id="prov" required>
+            <option value="">Selecione a província</option>
+            <option>Cabo Delgado – Pemba</option>
+            <option>Niassa – Lichinga</option>
+            <option>Nampula – Nampula</option>
+            <option>Zambézia – Quelimane</option>
+            <option>Tete – Tete</option>
+            <option>Manica – Chimoio</option>
+            <option>Sofala – Beira</option>
+            <option>Inhambane – Inhambane</option>
+            <option>Gaza – Xai-Xai</option>
+            <option>Maputo (província) – Maputo</option>
+            <option>Maputo (cidade) – Maputo (estatuto especial)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="img">URL da Imagem</label>
+          <input type="url" id="img" required>
+        </div>
+        <div class="form-group">
+          <label for="payment">Método de Pagamento</label>
+          <select id="payment" required>
+            <option value="">Selecione</option>
+            <option>Visa</option>
+            <option>PayPal</option>
+            <option>Binance</option>
+            <option>Emola</option>
+            <option>M-Pesa</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary">Pagar 250 MZN e Publicar</button>
+      </form>
+
+      <div class="grid" id="premiumGrid"></div>
+    </section>
+
+  </main>
+
+  <script>
+    const sample = [
+      {id:1,title:'Mota Honda CG 150',price:120000,prov:'Maputo',cat:'Veículos',img:'https://picsum.photos/seed/mota/600/400'},
+      {id:2,title:'Casa 3 quartos',price:3500000,prov:'Nampula',cat:'Imóveis',img:'https://picsum.photos/seed/casa/600/400'},
+      {id:3,title:'iPhone 12 - 128GB',price:12000,prov:'Maputo',cat:'Tecnologia',img:'https://picsum.photos/seed/iphone/600/400'},
+      {id:4,title:'Laptop HP i5',price:15000,prov:'Zambézia',cat:'Tecnologia',img:'https://picsum.photos/seed/laptop/600/400'}
+    ];
+
+    const premium = [
+      {id:'p1',title:'Vende-se loja montada',price:850000,prov:'Maputo',cat:'Imóveis',img:'https://picsum.photos/seed/loja/600/400'},
+      {id:'p2',title:'Café Moçambique Premium',price:2500,prov:'Zambézia',cat:'Alimentos & Bebidas',img:'https://picsum.photos/seed/cafe/600/400'}
+    ];
+
+    function renderAds(list, containerId){
+      const container = document.getElementById(containerId);
+      container.innerHTML='';
+      list.forEach(a=>{
+        const c=document.createElement('div');
+        c.className='card';
+        c.innerHTML=`<img src='${a.img}' alt='${a.title}'><div class='card-body'><strong>${a.title}</strong><div class='loc'>${a.prov}</div><div class='price'>${a.price.toLocaleString()} MT</div></div>`;
+        container.appendChild(c);
+      });
+    }
+
+    renderAds(sample,'adsGrid');
+    renderAds(premium,'premiumGrid');
+
+    document.getElementById('premiumForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Pagamento de 250 MZN efetuado e anúncio publicado com sucesso!');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
